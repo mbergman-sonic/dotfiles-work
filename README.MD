@@ -2,6 +2,8 @@
 
 This quick start provides the **fastest supported path** to set up the work dotfiles environment on **Ubuntu 20.04 or 24.04 running under WSL2**.
 
+> **On Arch / Omarchy?** See [Arch Linux / Omarchy](#arch-linux--omarchy) at the end.
+
 ---
 
 ## 1. Prerequisites
@@ -147,3 +149,69 @@ If anything appears missing, re-run:
 ```bash
 ./bootstrap/ubuntu.sh
 ```
+
+---
+
+## Arch Linux / Omarchy
+
+The same dotfiles work on Arch-based systems. `.zshrc` detects WSL vs. native Linux
+and picks the right aliases (`bat`/`batcat`, `xdg-open`/`explorer.exe`, `wl-copy`/`clip.exe`).
+
+### 1. Clone and check out
+
+```bash
+git clone --bare git@github.com:mbergmanpga/dotfiles-work.git ~/.dotfiles
+alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+
+# Omarchy ships its own starship config; back it up so checkout doesn't abort
+mv ~/.config/starship.toml ~/.config/starship.toml.omarchy
+
+dot checkout
+dot config --local status.showUntrackedFiles no
+```
+
+### 2. Run the bootstrap script
+
+```bash
+~/bootstrap/arch.sh
+```
+
+Installs `zsh`, the CLI baseline via `pacman --needed`, and Zinit. Safe to re-run.
+
+### 3. Set Zsh as the default shell
+
+```bash
+chsh -s /usr/bin/zsh
+```
+
+Log out and back in. The first zsh start downloads the Zinit plugins.
+
+### 4. Git identity per machine (optional)
+
+`~/.gitconfig` uses the work identity and then loads `~/.gitconfig.local` if it
+exists. On a personal machine, keep your personal identity by default and use
+the work identity only under `~/Work`:
+
+```ini
+# ~/.gitconfig.local
+[user]
+	name = Michael Bergman
+	email = mbergmanpga@gmail.com
+[includeIf "gitdir:~/Work/"]
+	path = ~/.gitconfig-work
+```
+
+```ini
+# ~/.gitconfig-work
+[user]
+	name = Mike Bergman
+	email = michael.bergman@sonicautomotive.com
+```
+
+### 5. Authenticate to GitHub
+
+```bash
+gh auth login
+```
+
+Fonts are handled by Omarchy (JetBrainsMono Nerd Font is the default).

@@ -2,17 +2,20 @@
 	email = michael.bergman@sonicautomotive.com
 	name = Mike Bergman
 [core]
-	excludefiles = /home/mbergman/.gitignore_global
+	excludesFile = ~/.gitignore_global
 
 [pull]
 	rebase = true
 [credential "https://github.com"]
-	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper =
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = 
-	helper = !/usr/bin/gh auth git-credential
-[credentials]
-	helper = manager-core
+	helper =
+	helper = !gh auth git-credential
 [fetch]
 	prune = true
+
+# Machine-specific overrides (not tracked). Loaded last so it wins.
+# A missing file is silently ignored.
+[include]
+	path = ~/.gitconfig.local
