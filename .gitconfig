@@ -1,6 +1,6 @@
 [user]
-	email = michael.bergman@sonicautomotive.com
-	name = Mike Bergman
+	email = mbergmanpga@gmail.com
+	name = Michael Bergman
 [core]
 	excludesFile = ~/.gitignore_global
 
@@ -19,3 +19,5 @@
 # A missing file is silently ignored.
 [include]
 	path = ~/.gitconfig.local
+[includeIf "gitdir:~/Work/"]
+	path = /home/mbergman/.gitconfig-work

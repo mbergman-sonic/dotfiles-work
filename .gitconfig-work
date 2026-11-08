@@ -1,0 +1,4 @@
+[user]
+cat > ~/.gitconfig-work <<'EOF'
+[user]
+   email = michael.bergman@sonicautomotive.com

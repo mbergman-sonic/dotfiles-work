@@ -24,6 +24,28 @@ if ! command -v gh >/dev/null; then
   sudo pacman -S --needed --noconfirm github-cli
 fi
 
+# ---- Obsidian (Omarchy preinstalls it; --needed skips if present) ----
+sudo pacman -S --needed --noconfirm obsidian
+
+# ---- Vault git backup (desktop only) ----
+# Obsidian Sync keeps every machine's vault current; only one machine commits to git.
+# Override with VAULT_BACKUP_HOST=<hostname> ./arch.sh if the desktop is renamed.
+VAULT_BACKUP_HOST="${VAULT_BACKUP_HOST:-bergman-omarchy}"
+VAULT_DIR="${VAULT_DIR:-$HOME/Vaults/Command}"
+systemctl --user daemon-reload
+if [[ "$(uname -n)" == "$VAULT_BACKUP_HOST" ]]; then
+  if [[ -d "$VAULT_DIR/.git" ]]; then
+    systemctl --user enable --now vault-backup.timer
+  else
+    echo
+    echo "Vault backup: once Obsidian Sync has finished downloading to $VAULT_DIR, run:"
+    echo "  gh auth status || gh auth login; gh auth setup-git"
+    echo "  vault-attach"
+  fi
+else
+  systemctl --user disable --now vault-backup.timer 2>/dev/null || true
+fi
+
 # ---- Zinit (required by .zshrc) ----
 ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
 if [[ ! -d "$ZINIT_HOME" ]]; then
