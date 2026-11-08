@@ -26,7 +26,7 @@ sudo apt install -y git curl ca-certificates
 Clone the repository using **HTTPS**:
 
 ```bash
-git clone --bare https://github.com/<ORG>/dotfiles-work.git ~/.dotfiles
+git clone --bare https://github.com/<ORG>/dotfiles.git ~/.dotfiles
 ```
 
 Create the helper alias:
@@ -160,7 +160,7 @@ and picks the right aliases (`bat`/`batcat`, `xdg-open`/`explorer.exe`, `wl-copy
 ### 1. Clone and check out
 
 ```bash
-git clone --bare git@github.com:mbergmanpga/dotfiles-work.git ~/.dotfiles
+git clone --bare git@github.com:mbergmanpga/dotfiles.git ~/.dotfiles
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
 # Omarchy ships its own starship config; back it up so checkout doesn't abort
