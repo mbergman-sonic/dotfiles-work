@@ -1,4 +1,3 @@
+# Loaded by ~/.gitconfig for repositories under ~/Work/
 [user]
-cat > ~/.gitconfig-work <<'EOF'
-[user]
-   email = michael.bergman@sonicautomotive.com
+	email = michael.bergman@sonicautomotive.com

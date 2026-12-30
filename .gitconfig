@@ -20,4 +20,4 @@
 [include]
 	path = ~/.gitconfig.local
 [includeIf "gitdir:~/Work/"]
-	path = /home/mbergman/.gitconfig-work
+	path = ~/.gitconfig-work

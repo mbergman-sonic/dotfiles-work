@@ -3,6 +3,8 @@
 This quick start provides the **fastest supported path** to set up the work dotfiles environment on **Ubuntu 20.04 or 24.04 running under WSL2**.
 
 > **On Arch / Omarchy?** See [Arch Linux / Omarchy](#arch-linux--omarchy) at the end.
+>
+> **On a Mac?** See [macOS](#macos) at the end.
 
 ---
 
@@ -215,3 +217,82 @@ gh auth login
 ```
 
 Fonts are handled by Omarchy (JetBrainsMono Nerd Font is the default).
+
+---
+
+## macOS
+
+For Apple silicon Macs on macOS 15 or later. The shell, prompt, aliases and Git
+setup are the same files Omarchy uses. AeroSpace and Raycast stand in for Hyprland and Walker.
+
+### 1. Install the Command Line Tools
+
+```bash
+xcode-select --install
+```
+
+Install full Xcode from the App Store only if you build iOS or macOS apps.
+
+### 2. Clone and check out
+
+```bash
+git clone --bare --branch omarchy https://github.com/mbergmanpga/dotfiles.git ~/.dotfiles
+alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+
+# If this lists files that would be overwritten, move them aside and repeat
+dot checkout
+
+dot config --local status.showUntrackedFiles no
+dot config --local remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+dot fetch
+dot branch --set-upstream-to=origin/omarchy omarchy
+```
+
+### 3. Run the bootstrap script
+
+```bash
+~/bootstrap/macos.sh
+```
+
+Installs Homebrew if it is missing, everything in `bootstrap/Brewfile`, the Ghostty
+config and Zinit. Safe to re-run. Zsh is already the default shell.
+
+### 4. Grant permissions
+
+- Open **AeroSpace** and allow it under System Settings → Privacy & Security → Accessibility.
+- Open **Raycast** and keep its default hotkey, Option+Space.
+
+### 5. Authenticate and install languages
+
+```bash
+gh auth login    # GitHub.com, HTTPS, browser
+mise use -g node@lts go@latest python@latest uv@latest
+```
+
+### Hotkeys
+
+Omarchy's defaults with **Option** in place of **Super**. The file is
+`~/.config/aerospace/aerospace.toml`; Option+Shift+R reloads it.
+
+| Keys | Action |
+|---|---|
+| Option+Space | Launcher (Raycast) |
+| Option+Enter | Terminal |
+| Option+Shift+Enter / F / O | Browser / Finder / Obsidian |
+| Option+W | Close window |
+| Option+T / J / F | Float / flip split / fullscreen |
+| Option+Arrows | Focus |
+| Option+Shift+Arrows | Swap windows |
+| Option+1–5 | Go to workspace |
+| Option+Shift+1–5 | Move window to workspace |
+| Option+Tab | Next workspace |
+| Option+- / = | Resize width (add Shift for height) |
+
+Option+Arrow no longer jumps by word in text fields.
+
+### Not carried over from Omarchy
+
+- Waybar: use the macOS menu bar, where AeroSpace shows the current workspace.
+- Theme switching: Ghostty is fixed to Tokyo Night in `bootstrap/macos/ghostty.config`.
+- Window groups, the scratchpad and the Omarchy menu.
+- The vault backup timer: only the Omarchy desktop commits the Obsidian vault.
