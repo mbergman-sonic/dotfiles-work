@@ -3,7 +3,7 @@
   Install (or remove) the scheduled Obsidian vault backup on Windows.
 
 .DESCRIPTION
-  Copies vault-backup.ps1 to %LOCALAPPDATA%\vault-backup and registers a task
+  Copies vault-backup.ps1 to %USERPROFILE%\.vault-backup and registers a task
   that runs it every 30 minutes while you are signed in. A run missed because
   the PC was off or asleep happens at the next chance. Safe to re-run.
   Needs no administrator rights.
@@ -32,7 +32,9 @@ if ($Uninstall) {
 
 if (-not (Test-Path -LiteralPath (Join-Path $VaultDir '.git'))) { throw "$VaultDir is not a git repository." }
 
-$installDir = Join-Path $env:LOCALAPPDATA 'vault-backup'
+# Not under AppData: what a packaged app (such as Claude) writes there can be hidden
+# from Task Scheduler.
+$installDir = Join-Path $HOME '.vault-backup'
 $script = Join-Path $installDir 'vault-backup.ps1'
 New-Item -ItemType Directory -Force -Path $installDir | Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'vault-backup.ps1') -Destination $script -Force

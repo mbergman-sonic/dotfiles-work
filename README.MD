@@ -162,16 +162,19 @@ In PowerShell, from a clone of this repo:
 
 ```powershell
 cd bootstrap\windows
-powershell -ExecutionPolicy Bypass -File .\vault-backup.ps1 -DryRun
 powershell -ExecutionPolicy Bypass -File .\vault-backup.ps1 -Attach
+powershell -ExecutionPolicy Bypass -File .\vault-backup.ps1 -DryRun
 powershell -ExecutionPolicy Bypass -File .\install-vault-backup.ps1
 ```
 
-`-DryRun` lists what would be committed. `-Attach` is needed once, to pick up the
-commits another machine pushed; it never changes your notes or force-pushes.
+`-Attach` is needed once, to pick up the commits another machine pushed. It takes
+GitHub's `.gitignore` but changes no notes and pushes nothing. `-DryRun` lists what
+the next backup would commit: check it before installing. Unexpected deletions or
+changes usually mean Obsidian Sync hasn't finished, or a file name isn't allowed
+on Windows (`* ? : " < > |`).
 All three default to `C:\Vaults\Command`; pass `-VaultDir` for another path.
 
-Runs are logged to `%LOCALAPPDATA%\vault-backup\vault-backup.log`. To stop the
+Runs are logged to `%USERPROFILE%\.vault-backup\vault-backup.log`. To stop the
 backup, run `install-vault-backup.ps1 -Uninstall`.
 
 On Omarchy, `arch.sh` turns the old systemd timer off. To do only that:

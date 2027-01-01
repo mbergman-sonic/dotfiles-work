@@ -8,22 +8,23 @@
   to git.
 
   If GitHub has commits this clone lacks, the script stops instead of guessing.
-  Run it once with -Attach to adopt GitHub's history. Attach never changes note
-  files and never force-pushes: it moves the branch to GitHub's latest commit
-  and then commits whatever differs in the vault on top of it.
+  Run it once with -Attach to adopt GitHub's history. Attach moves the branch to
+  GitHub's latest commit and takes GitHub's .gitignore, which Obsidian Sync does
+  not carry between machines. It changes no notes, commits nothing and pushes
+  nothing: the next normal run commits whatever differs, so check -DryRun first.
 
 .PARAMETER DryRun
   Show what would be committed. Commits nothing and pushes nothing.
 
 .EXAMPLE
-  .\vault-backup.ps1 -DryRun
-.EXAMPLE
   .\vault-backup.ps1 -Attach
+.EXAMPLE
+  .\vault-backup.ps1 -DryRun
 #>
 [CmdletBinding()]
 param(
   [string]$VaultDir = 'C:\Vaults\Command',
-  [string]$LogFile = (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'vault-backup/vault-backup.log'),
+  [string]$LogFile = (Join-Path $HOME '.vault-backup/vault-backup.log'),
   [switch]$Attach,
   [switch]$DryRun
 )
@@ -42,9 +43,12 @@ function Write-Log([string]$Message) {
 
 # Runs git in the vault and returns its output; throws if git fails.
 # autocrlf=false commits the exact bytes Obsidian Sync wrote, as Linux did.
+# protectNTFS=false lets git read history holding names Windows forbids, such as
+# "Metrics?.md". Such a file can't exist here, so the next backup records it as
+# deleted: rename it on Linux or macOS first.
 function Invoke-Git {
   $ErrorActionPreference = 'Continue'  # PowerShell 5.1 treats git's stderr as an error
-  $out = & git -C $VaultDir -c core.autocrlf=false -c core.longpaths=true -c commit.gpgsign=false @args 2>&1 |
+  $out = & git -C $VaultDir -c core.autocrlf=false -c core.longpaths=true -c core.protectNTFS=false -c commit.gpgsign=false @args 2>&1 |
     ForEach-Object { "$_" }
   if ($LASTEXITCODE -ne 0) {
     throw "git $($args -join ' ') failed ($LASTEXITCODE): $($out -join ' | ')"
@@ -100,8 +104,14 @@ try {
       Write-Log "Kept $ahead local commit(s) on branch $keep."
     }
     Invoke-Git reset --mixed --quiet $upstream | Out-Null  # moves the branch and index, not the files
-    Write-Log "Attached to $upstream ($behind commit(s) adopted)."
+    if (Invoke-Git ls-tree --name-only $upstream .gitignore) {
+      Invoke-Git checkout $upstream -- .gitignore | Out-Null
+    }
+    Write-Log "Attached to $upstream ($behind commit(s) adopted). Nothing committed yet."
+  } elseif ($Attach) {
+    Write-Log 'Already attached.'
   }
+  if ($Attach) { exit 0 }
 
   Invoke-Git add -A | Out-Null
   $staged = @(Invoke-Git diff --cached --name-only)
