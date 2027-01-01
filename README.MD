@@ -310,7 +310,8 @@ dot branch --set-upstream-to=origin/omarchy omarchy
 ```
 
 Installs everything in `bootstrap/Brewfile`, the Ghostty config and Zinit, and clones
-the private `claude-hub` repo into `~/projects`. Safe to re-run. Zsh is already the default shell.
+the private `claude-hub` repo into `~/projects`. If there is no Neovim config yet, it also
+sets up LazyVim with Tokyo Night. Safe to re-run. Zsh is already the default shell.
 
 ### 5. Grant permissions
 

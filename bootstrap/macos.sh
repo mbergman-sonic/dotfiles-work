@@ -31,6 +31,19 @@ if [[ -e "$GHOSTTY_CONFIG" && ! -L "$GHOSTTY_CONFIG" ]]; then
 fi
 ln -sfn "$BOOTSTRAP_DIR/macos/ghostty.config" "$GHOSTTY_CONFIG"
 
+# ---- Neovim: LazyVim with Omarchy's look ----
+# Only when there is no Neovim config yet. Built aside, then moved into place,
+# so an interrupted run never leaves half a config behind.
+NVIM_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
+if [[ ! -e "$NVIM_DIR" ]]; then
+  NVIM_NEW="$(mktemp -d)/nvim"
+  git clone --depth 1 https://github.com/LazyVim/starter "$NVIM_NEW"
+  rm -rf "$NVIM_NEW/.git"
+  cp "$BOOTSTRAP_DIR/macos/nvim-omarchy.lua" "$NVIM_NEW/lua/plugins/omarchy.lua"
+  mkdir -p "$(dirname "$NVIM_DIR")"
+  mv "$NVIM_NEW" "$NVIM_DIR"
+fi
+
 # ---- Zinit (required by .zshrc) ----
 ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
 if [[ ! -d "$ZINIT_HOME" ]]; then
