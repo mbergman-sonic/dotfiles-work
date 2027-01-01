@@ -49,9 +49,9 @@ function Write-Log([string]$Message) {
 function Invoke-Git {
   $ErrorActionPreference = 'Continue'  # PowerShell 5.1 treats git's stderr as an error
   $out = & git -C $VaultDir -c core.autocrlf=false -c core.longpaths=true -c core.protectNTFS=false -c commit.gpgsign=false @args 2>&1 |
-    ForEach-Object { "$_" }
+    ForEach-Object { if ($_ -is [Management.Automation.ErrorRecord]) { $_.Exception.Message } else { $_ } }
   if ($LASTEXITCODE -ne 0) {
-    throw "git $($args -join ' ') failed ($LASTEXITCODE): $($out -join ' | ')"
+    throw "git $($args -join ' ') failed ($LASTEXITCODE): $((@($out) -ne '') -join ' | ')"
   }
   $out
 }
@@ -114,7 +114,7 @@ try {
   if ($Attach) { exit 0 }
 
   Invoke-Git add -A | Out-Null
-  $staged = @(Invoke-Git diff --cached --name-only)
+  $staged = @(Invoke-Git diff --cached --no-renames --name-only)
   if ($staged.Count -gt 0) {
     Invoke-Git commit --quiet -m ('vault backup: {0:yyyy-MM-dd HH:mm}' -f (Get-Date)) | Out-Null
   }
