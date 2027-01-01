@@ -3,6 +3,8 @@
 This quick start provides the **fastest supported path** to set up the work dotfiles environment on **Ubuntu 20.04 or 24.04 running under WSL2**.
 
 > **On Arch / Omarchy?** See [Arch Linux / Omarchy](#arch-linux--omarchy) at the end.
+>
+> **On a Mac?** See [macOS](#macos) at the end.
 
 ---
 
@@ -215,3 +217,121 @@ gh auth login
 ```
 
 Fonts are handled by Omarchy (JetBrainsMono Nerd Font is the default).
+
+---
+
+## macOS
+
+For Apple silicon Macs on macOS 15 or later. The shell, prompt, aliases and Git
+setup are the same files Omarchy uses. AeroSpace and Raycast stand in for Hyprland and Walker.
+
+### 1. Install the Command Line Tools and Homebrew
+
+```bash
+xcode-select --install
+```
+
+Wait for that to finish, then:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+```
+
+Install full Xcode from the App Store only if you build iOS or macOS apps.
+
+### 2. Sign in to GitHub
+
+```bash
+brew install gh
+gh auth login
+```
+
+Choose GitHub.com, HTTPS, and browser-based authentication.
+
+### 3. Clone and check out
+
+The sign-in can create a `~/.gitconfig`, which would make the checkout stop. The
+second line moves it aside. The tracked `.gitconfig` already uses `gh` for GitHub credentials.
+
+```bash
+git clone --bare --branch omarchy https://github.com/mbergmanpga/dotfiles.git ~/.dotfiles
+[ -f ~/.gitconfig ] && mv ~/.gitconfig ~/.gitconfig.before-dotfiles
+alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+dot checkout
+```
+
+If `dot checkout` lists other files that would be overwritten, move them aside and run it again. Then:
+
+```bash
+dot config --local status.showUntrackedFiles no
+dot config --local remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+dot fetch
+dot branch --set-upstream-to=origin/omarchy omarchy
+```
+
+### 4. Run the bootstrap script
+
+```bash
+~/bootstrap/macos.sh
+```
+
+Installs everything in `bootstrap/Brewfile`, the Ghostty config and Zinit. Safe to
+re-run. Zsh is already the default shell.
+
+### 5. Grant permissions
+
+- Open **AeroSpace** and allow it under System Settings → Privacy & Security → Accessibility.
+- Open **Raycast** and keep its default hotkey, Option+Space.
+
+### 6. Install languages and Terraform
+
+Open Ghostty and run:
+
+```bash
+mise use -g node@lts go@latest python@latest uv@latest terraform@latest
+```
+
+To pin a version for one project, run the same command without `-g` in its folder, for example `mise use terraform@1`.
+
+### 7. Sign in to AWS
+
+If you sign in to the AWS console with a user name and password or through a federated login:
+
+```bash
+aws login
+```
+
+If your organization uses IAM Identity Center (SSO), run this instead and follow the prompts:
+
+```bash
+aws configure sso
+```
+
+### Hotkeys
+
+Omarchy's defaults with **Option** in place of **Super**. The file is
+`~/.config/aerospace/aerospace.toml`; Option+Shift+R reloads it.
+
+| Keys | Action |
+|---|---|
+| Option+Space | Launcher (Raycast) |
+| Option+Enter | Terminal |
+| Option+Shift+Enter / F / O | Browser / Finder / Obsidian |
+| Option+W | Close window |
+| Option+T / J / F | Float / flip split / fullscreen |
+| Option+Arrows | Focus |
+| Option+Shift+Arrows | Swap windows |
+| Option+1–5 | Go to workspace |
+| Option+Shift+1–5 | Move window to workspace |
+| Option+Tab | Next workspace |
+| Option+- / = | Resize width (add Shift for height) |
+
+Option+Arrow no longer jumps by word in text fields.
+
+### Not carried over from Omarchy
+
+- Waybar: use the macOS menu bar, where AeroSpace shows the current workspace.
+- Theme switching: Ghostty is fixed to Tokyo Night in `bootstrap/macos/ghostty.config`.
+- Window groups, the scratchpad and the Omarchy menu.
+- The vault backup timer: only the Omarchy desktop commits the Obsidian vault.

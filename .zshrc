@@ -1,11 +1,20 @@
 # =========================
 # Work Zsh Configuration
-# WSL2 · Ubuntu 24.04 & 20.04 · Arch / Omarchy
+# WSL2 · Ubuntu 24.04 & 20.04 · Arch / Omarchy · macOS
 # =========================
 
 # ---- Environment detection ----
 IS_WSL=false
 [[ -r /proc/version ]] && grep -qi microsoft /proc/version && IS_WSL=true
+IS_MAC=false
+[[ "$OSTYPE" == darwin* ]] && IS_MAC=true
+
+# ---- Homebrew (macOS) ----
+# Must run before compinit and tool activation: it sets PATH and FPATH.
+if $IS_MAC; then
+  [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+  export PATH="$HOME/.local/bin:$PATH"
+fi
 
 # ---- History ----
 HISTFILE="$HOME/.zsh_history"
@@ -96,6 +105,9 @@ alias gl="git log --oneline --graph --decorate"
 if $IS_WSL; then
   alias open="explorer.exe"
   alias clip="clip.exe"
+elif $IS_MAC; then
+  # `open` is built in
+  alias clip="pbcopy"
 else
   alias open="xdg-open"
   alias clip="wl-copy"

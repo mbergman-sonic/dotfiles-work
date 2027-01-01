@@ -1,0 +1,70 @@
+# AeroSpace (macOS only): Omarchy's default hotkeys with Option in place of Super.
+# Command would clash with the standard macOS shortcuts (Cmd+W, Cmd+T, Cmd+F, Cmd+1).
+# Launcher: Raycast already uses Option+Space by default, matching Super+Space.
+#
+# Cost: Option+Arrow no longer jumps by word in text fields. To get that back,
+# delete the "Focus" and "Swap" bindings below or move them to other keys.
+
+config-version = 2
+start-at-login = true
+persistent-workspaces = ["1", "2", "3", "4", "5"]
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+[gaps]
+inner.horizontal = 10
+inner.vertical = 10
+outer.left = 10
+outer.right = 10
+outer.top = 10
+outer.bottom = 10
+
+[mode.main.binding]
+# Apps
+alt-enter = 'exec-and-forget open -na Ghostty'
+alt-shift-enter = 'exec-and-forget open -na "Google Chrome" --args --new-window'
+alt-shift-f = 'exec-and-forget open "$HOME"'
+alt-shift-o = 'exec-and-forget open -a Obsidian'
+
+# Windows
+alt-w = 'close'
+alt-t = 'layout floating tiling'
+alt-j = 'layout tiles horizontal vertical'
+alt-f = 'fullscreen'
+
+# Focus
+alt-left = 'focus left'
+alt-down = 'focus down'
+alt-up = 'focus up'
+alt-right = 'focus right'
+
+# Swap
+alt-shift-left = 'swap left'
+alt-shift-down = 'swap down'
+alt-shift-up = 'swap up'
+alt-shift-right = 'swap right'
+
+# Resize
+alt-minus = 'resize width -100'
+alt-equal = 'resize width +100'
+alt-shift-minus = 'resize height -100'
+alt-shift-equal = 'resize height +100'
+
+# Workspaces
+alt-tab = 'workspace --wrap-around next'
+alt-shift-tab = 'workspace --wrap-around prev'
+alt-ctrl-tab = 'workspace-back-and-forth'
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+
+# Move the window and follow it
+alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+alt-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+alt-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+alt-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+alt-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+
+# Reload this file
+alt-shift-r = 'reload-config'
