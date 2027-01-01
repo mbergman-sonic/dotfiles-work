@@ -16,6 +16,7 @@ brew "gh"
 brew "mise"       # Node, Python and Go versions; activated in .zshrc
 brew "zoxide"     # activated in .zshrc
 brew "neovim"
+brew "tree-sitter-cli"   # required by LazyVim
 brew "lazygit"
 brew "tmux"
 brew "btop"

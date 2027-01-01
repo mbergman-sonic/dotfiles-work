@@ -81,8 +81,8 @@ command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
 # ---- Aliases (Work-safe) ----
 if command -v eza >/dev/null 2>&1; then
-  alias ls="eza --icons"
-  alias ll="eza -la --icons"
+  alias ls="eza --icons=auto"
+  alias ll="eza -la --icons=auto"
 else
   alias ls="ls --color=auto"
   alias ll="ls -lah --color=auto"
