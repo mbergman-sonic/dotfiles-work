@@ -27,10 +27,12 @@ fi
 # ---- Obsidian (Omarchy preinstalls it; --needed skips if present) ----
 sudo pacman -S --needed --noconfirm obsidian
 
-# ---- Vault git backup (desktop only) ----
+# ---- Vault git backup (off by default) ----
 # Obsidian Sync keeps every machine's vault current; only one machine commits to git.
-# Override with VAULT_BACKUP_HOST=<hostname> ./arch.sh if the desktop is renamed.
-VAULT_BACKUP_HOST="${VAULT_BACKUP_HOST:-bergman-omarchy}"
+# That is now the Windows side of the PC: see bootstrap/windows/install-vault-backup.ps1.
+# To move the job back here, uninstall it there, then run:
+#   VAULT_BACKUP_HOST=<hostname> ./arch.sh
+VAULT_BACKUP_HOST="${VAULT_BACKUP_HOST:-}"
 VAULT_DIR="${VAULT_DIR:-$HOME/Vaults/Command}"
 systemctl --user daemon-reload
 if [[ "$(uname -n)" == "$VAULT_BACKUP_HOST" ]]; then

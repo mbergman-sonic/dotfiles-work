@@ -152,6 +152,36 @@ If anything appears missing, re-run:
 
 ---
 
+## Windows: Obsidian vault backup
+
+Obsidian Sync keeps the vault current on every machine. One machine also commits
+it to GitHub every 30 minutes, and that is the PC's Windows side. The vault must
+already be a git repository with a GitHub remote.
+
+In PowerShell, from a clone of this repo:
+
+```powershell
+cd bootstrap\windows
+powershell -ExecutionPolicy Bypass -File .\vault-backup.ps1 -DryRun
+powershell -ExecutionPolicy Bypass -File .\vault-backup.ps1 -Attach
+powershell -ExecutionPolicy Bypass -File .\install-vault-backup.ps1
+```
+
+`-DryRun` lists what would be committed. `-Attach` is needed once, to pick up the
+commits another machine pushed; it never changes your notes or force-pushes.
+All three default to `C:\Vaults\Command`; pass `-VaultDir` for another path.
+
+Runs are logged to `%LOCALAPPDATA%\vault-backup\vault-backup.log`. To stop the
+backup, run `install-vault-backup.ps1 -Uninstall`.
+
+On Omarchy, `arch.sh` turns the old systemd timer off. To do only that:
+
+```bash
+systemctl --user disable --now vault-backup.timer
+```
+
+---
+
 ## Arch Linux / Omarchy
 
 The same dotfiles work on Arch-based systems. `.zshrc` detects WSL vs. native Linux
