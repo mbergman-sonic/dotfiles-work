@@ -1,0 +1,42 @@
+# macOS packages. Installed by bootstrap/macos.sh, safe to re-run.
+
+# ---- Same CLI baseline as bootstrap/arch.sh ----
+# zsh, curl and netcat ship with macOS.
+brew "git"
+brew "wget"
+brew "fzf"
+brew "fd"
+brew "ripgrep"
+brew "bat"
+brew "eza"
+brew "starship"
+brew "gh"
+
+# ---- Tools Omarchy preinstalls ----
+brew "mise"       # Node, Python and Go versions; activated in .zshrc
+brew "zoxide"     # activated in .zshrc
+brew "neovim"
+brew "tree-sitter-cli"   # required by LazyVim
+brew "lazygit"
+brew "tmux"
+brew "btop"
+
+# ---- Cloud ----
+# Terraform comes from mise (see the README): Homebrew disabled its own formula.
+brew "awscli"     # AWS CLI v2
+
+# ---- Desktop ----
+cask "font-jetbrains-mono-nerd-font"
+cask "ghostty"          # terminal
+cask "raycast"          # launcher, replaces Walker
+cask "google-chrome"    # replaces Chromium
+cask "obsidian"
+cask "visual-studio-code"
+cask "proton-pass"
+cask "claude-code"      # does not update itself: brew upgrade claude-code
+# Tiling, replaces Hyprland. Third-party tap, so Homebrew needs explicit trust.
+cask "nikitabobko/tap/aerospace", trusted: true
+
+# ---- Optional: uncomment what you want ----
+# cask "orbstack"           # Docker engine. Free for personal use, paid for commercial use.
+# brew "lazydocker"         # needs a Docker engine

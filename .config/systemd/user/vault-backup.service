@@ -1,0 +1,7 @@
+[Unit]
+Description=Commit and push Obsidian vault to GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/vault-backup
