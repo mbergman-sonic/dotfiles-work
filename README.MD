@@ -309,8 +309,8 @@ dot branch --set-upstream-to=origin/omarchy omarchy
 ~/bootstrap/macos.sh
 ```
 
-Installs everything in `bootstrap/Brewfile`, the Ghostty config and Zinit. Safe to
-re-run. Zsh is already the default shell.
+Installs everything in `bootstrap/Brewfile`, the Ghostty config and Zinit, and clones
+the private `claude-hub` repo into `~/projects`. Safe to re-run. Zsh is already the default shell.
 
 ### 5. Grant permissions
 
@@ -340,6 +340,18 @@ If your organization uses IAM Identity Center (SSO), run this instead and follow
 ```bash
 aws configure sso
 ```
+
+### 8. Load Claude settings and projects
+
+Do this before you start Claude Code for the first time. The first command only previews;
+if the list looks right, run the second.
+
+```bash
+bash ~/projects/github.com/mbergmanpga/claude-hub/claude/skills/project-sync/scripts/hub.sh settings
+bash ~/projects/github.com/mbergmanpga/claude-hub/claude/skills/project-sync/scripts/hub.sh settings --apply
+```
+
+Then start `claude`, sign in, and type `/project-sync start`.
 
 ### Hotkeys
 
