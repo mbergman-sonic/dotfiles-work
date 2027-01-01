@@ -26,11 +26,12 @@ cask "ghostty"          # terminal
 cask "raycast"          # launcher, replaces Walker
 cask "google-chrome"    # replaces Chromium
 cask "obsidian"
+cask "visual-studio-code"
+cask "proton-pass"
+cask "claude-code"      # does not update itself: brew upgrade claude-code
 # Tiling, replaces Hyprland. Third-party tap, so Homebrew needs explicit trust.
 cask "nikitabobko/tap/aerospace", trusted: true
 
 # ---- Optional: uncomment what you want ----
 # cask "orbstack"           # Docker engine. Free for personal use, paid for commercial use.
 # brew "lazydocker"         # needs a Docker engine
-# cask "visual-studio-code"
-# cask "1password"

@@ -225,47 +225,70 @@ Fonts are handled by Omarchy (JetBrainsMono Nerd Font is the default).
 For Apple silicon Macs on macOS 15 or later. The shell, prompt, aliases and Git
 setup are the same files Omarchy uses. AeroSpace and Raycast stand in for Hyprland and Walker.
 
-### 1. Install the Command Line Tools
+### 1. Install the Command Line Tools and Homebrew
 
 ```bash
 xcode-select --install
 ```
 
+Wait for that to finish, then:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+```
+
 Install full Xcode from the App Store only if you build iOS or macOS apps.
 
-### 2. Clone and check out
+### 2. Sign in to GitHub
+
+```bash
+brew install gh
+gh auth login
+```
+
+Choose GitHub.com, HTTPS, and browser-based authentication.
+
+### 3. Clone and check out
+
+The sign-in can create a `~/.gitconfig`, which would make the checkout stop. The
+second line moves it aside. The tracked `.gitconfig` already uses `gh` for GitHub credentials.
 
 ```bash
 git clone --bare --branch omarchy https://github.com/mbergmanpga/dotfiles.git ~/.dotfiles
+[ -f ~/.gitconfig ] && mv ~/.gitconfig ~/.gitconfig.before-dotfiles
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
-
-# If this lists files that would be overwritten, move them aside and repeat
 dot checkout
+```
 
+If `dot checkout` lists other files that would be overwritten, move them aside and run it again. Then:
+
+```bash
 dot config --local status.showUntrackedFiles no
 dot config --local remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
 dot fetch
 dot branch --set-upstream-to=origin/omarchy omarchy
 ```
 
-### 3. Run the bootstrap script
+### 4. Run the bootstrap script
 
 ```bash
 ~/bootstrap/macos.sh
 ```
 
-Installs Homebrew if it is missing, everything in `bootstrap/Brewfile`, the Ghostty
-config and Zinit. Safe to re-run. Zsh is already the default shell.
+Installs everything in `bootstrap/Brewfile`, the Ghostty config and Zinit. Safe to
+re-run. Zsh is already the default shell.
 
-### 4. Grant permissions
+### 5. Grant permissions
 
 - Open **AeroSpace** and allow it under System Settings → Privacy & Security → Accessibility.
 - Open **Raycast** and keep its default hotkey, Option+Space.
 
-### 5. Authenticate and install languages
+### 6. Install languages
+
+Open Ghostty and run:
 
 ```bash
-gh auth login    # GitHub.com, HTTPS, browser
 mise use -g node@lts go@latest python@latest uv@latest
 ```
 
