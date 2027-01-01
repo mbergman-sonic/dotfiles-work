@@ -284,12 +284,28 @@ re-run. Zsh is already the default shell.
 - Open **AeroSpace** and allow it under System Settings → Privacy & Security → Accessibility.
 - Open **Raycast** and keep its default hotkey, Option+Space.
 
-### 6. Install languages
+### 6. Install languages and Terraform
 
 Open Ghostty and run:
 
 ```bash
-mise use -g node@lts go@latest python@latest uv@latest
+mise use -g node@lts go@latest python@latest uv@latest terraform@latest
+```
+
+To pin a version for one project, run the same command without `-g` in its folder, for example `mise use terraform@1`.
+
+### 7. Sign in to AWS
+
+If you sign in to the AWS console with a user name and password or through a federated login:
+
+```bash
+aws login
+```
+
+If your organization uses IAM Identity Center (SSO), run this instead and follow the prompts:
+
+```bash
+aws configure sso
 ```
 
 ### Hotkeys

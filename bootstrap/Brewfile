@@ -20,6 +20,10 @@ brew "lazygit"
 brew "tmux"
 brew "btop"
 
+# ---- Cloud ----
+# Terraform comes from mise (see the README): Homebrew disabled its own formula.
+brew "awscli"     # AWS CLI v2
+
 # ---- Desktop ----
 cask "font-jetbrains-mono-nerd-font"
 cask "ghostty"          # terminal
